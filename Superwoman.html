@@ -1,0 +1,1286 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Superwoman</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<style>
+/* Layout: editorial hero with a living 3D orb, then a single-column flow of working panels. Single warm light look by choice, palette set by the brief. */
+:root{
+  --bg:#FAF7F2; --card:#FFFFFF; --line:#E8E2D9;
+  --terra:#C85A32; --terra-600:#B04B26; --terra-800:#7F3114; --terra-50:#F8E6DD;
+  --sage:#2E5A4C; --sage-700:#244839; --sage-50:#E4EEE9;
+  --amber:#D4A359; --amber-50:#F7EBD3; --amber-line:#EBD7AE; --amber-ink:#6B4A12;
+  --ink:#1F2933; --ink-soft:#52606D; --ink-mute:#7B8794;
+  --font-display:'Bricolage Grotesque',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-body:'Figtree',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --shadow:0 1px 2px rgba(31,41,51,.05),0 14px 30px -18px rgba(31,41,51,.18);
+}
+body{background:var(--bg);color:var(--ink)}
+.page{font-family:var(--font-body);font-size:17px;line-height:1.6;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+.page *{box-sizing:border-box}
+.page button,.page input,.page textarea{font-family:inherit}
+html{scroll-padding-top:76px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:70;background:var(--bg)}
+svg.lucide{width:1.2em;height:1.2em;flex:none}
+:focus-visible{outline:3px solid var(--sage);outline-offset:2px;border-radius:8px}
+
+.wrap{width:100%;max-width:1180px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mute{color:var(--ink-soft)}
+.fine{font-size:.85rem;color:var(--ink-soft);line-height:1.5}
+
+/* header */
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:rgba(250,247,242,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr-row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-block:.7rem}
+.logo{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--ink)}
+.logo-word{font-family:var(--font-display);font-weight:700;font-size:1.35rem;letter-spacing:-.01em}
+.navlink{color:var(--ink);font-weight:600;font-size:.98rem;text-decoration:none;padding:.4rem .2rem;border-bottom:2px solid transparent}
+.navlink:hover{border-bottom-color:var(--terra)}
+.badge-lgpd{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.4rem .95rem;border-radius:999px;background:var(--amber);color:var(--ink);border:1px solid #BD8E45;font-weight:700;font-size:.88rem;cursor:pointer;white-space:nowrap}
+.badge-lgpd:hover{background:#DDB06D}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.mnav{display:flex;flex-direction:column;padding-bottom:.75rem}
+.mnav a{padding:.8rem .25rem;border-top:1px solid var(--line);font-weight:600;color:var(--ink);text-decoration:none}
+
+/* type */
+.eyebrow{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--terra-600);margin:0 0 .6rem}
+.h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2.3rem,5.4vw,4.1rem);line-height:1.04;letter-spacing:-.025em;text-wrap:balance;margin:0}
+.h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.1;letter-spacing:-.015em;text-wrap:balance;margin:0}
+.h3{font-family:var(--font-display);font-weight:600;font-size:1.3rem;line-height:1.25;margin:0;text-wrap:balance}
+.lead{font-size:clamp(1.06rem,1.6vw,1.24rem);color:var(--ink-soft);max-width:34rem;margin:1.25rem 0 0}
+.sect-p{color:var(--ink-soft);max-width:38rem;margin:.9rem 0 0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:50px;padding:.7rem 1.4rem;border-radius:999px;font-weight:700;font-size:1rem;cursor:pointer;border:1.5px solid transparent;text-decoration:none;transition:background .15s,transform .15s,border-color .15s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--sage);color:#fff}
+.btn-primary:hover{background:var(--sage-700)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:#C9C1B5}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-lg{min-height:56px;padding:.8rem 1.8rem;font-size:1.05rem}
+.btn-link{display:inline-flex;align-items:center;gap:.4rem;background:none;border:0;padding:.4rem 0;min-height:44px;color:var(--sage);font-weight:700;font-size:1rem;cursor:pointer}
+.btn-link:hover{color:var(--sage-700);text-decoration:underline}
+
+/* hero */
+.hero-grid{display:grid;gap:2.2rem;align-items:center;padding-block:2.2rem 3rem}
+.hero-grid>*{min-width:0}
+@media(min-width:1024px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:3.5rem;padding-block:3.5rem 4.5rem}}
+.pill{display:inline-flex;align-items:center;gap:.55rem;padding:.4rem .9rem;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.86rem;font-weight:600;color:var(--ink-soft);margin-bottom:1.25rem}
+.pill i.dot{width:8px;height:8px;border-radius:50%;background:var(--terra);display:inline-block}
+.trust{display:grid;gap:.9rem;margin:2.2rem 0 0;padding:0;list-style:none}
+@media(min-width:640px){.trust{grid-template-columns:repeat(3,1fr);gap:1.25rem}}
+.trust li{display:flex;gap:.6rem;align-items:flex-start;font-size:.95rem;line-height:1.4;color:var(--ink)}
+.trust .ico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--sage-50);color:var(--sage)}
+.orb-col{display:flex;flex-direction:column;align-items:center;gap:1.1rem}
+.orb-wrap{position:relative;width:100%;max-width:520px;aspect-ratio:1/1;touch-action:pan-y}
+.orb-wrap canvas{display:block;width:100%;height:100%}
+.seg{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px;border:1px solid var(--line);background:#fff;border-radius:999px;max-width:100%}
+.seg button{display:inline-flex;align-items:center;gap:.5rem;min-height:46px;padding:.5rem 1.05rem;border-radius:999px;border:0;background:transparent;color:var(--ink);font-weight:700;font-size:.95rem;cursor:pointer}
+.seg button:hover{background:#F3EEE6}
+.seg button[aria-pressed="true"].heat{background:var(--terra-600);color:#fff}
+.seg button[aria-pressed="true"].calm{background:var(--sage);color:#fff}
+.orb-caption{margin:0;text-align:center;color:var(--ink-soft);font-size:.95rem;max-width:26rem;min-height:3em}
+
+/* sections */
+.sect{padding-block:clamp(3rem,7vw,5.5rem);border-top:1px solid var(--line);scroll-margin-top:76px}
+.sect-head{margin-bottom:2rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem}
+.sect-head>div{min-width:0}
+.two-col{display:grid;gap:1.5rem;align-items:start}
+.two-col>*{min-width:0}
+@media(min-width:1024px){.two-col{grid-template-columns:7fr 5fr}.two-col.wide{grid-template-columns:8fr 4fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.pad{padding:1.25rem}
+@media(min-width:768px){.pad{padding:2rem}}
+.date-pill{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem .9rem;border-radius:999px;background:var(--sage-50);color:var(--sage);font-weight:700;font-size:.9rem;text-transform:capitalize}
+
+/* check-in */
+.sym-rows{margin-top:.6rem}
+.sym-row{display:grid;gap:.6rem;padding-block:.95rem;border-top:1px solid var(--line)}
+.sym-row:first-child{border-top:0}
+@media(min-width:640px){.sym-row{grid-template-columns:13.5rem 1fr;align-items:center}}
+.sym-name{display:flex;align-items:center;gap:.7rem;font-weight:700}
+.ico-bub{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;background:var(--terra-50);color:var(--terra-600);flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem}
+.chip{display:inline-flex;align-items:center;gap:.5rem;min-height:46px;padding:.5rem 1.1rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:.97rem;cursor:pointer;transition:background .12s,border-color .12s,color .12s}
+.chip:hover{border-color:#B8AFA2}
+.chip[data-lv="1"][aria-pressed="true"]{background:var(--terra-50);border-color:var(--terra);color:var(--terra-800)}
+.chip[data-lv="2"][aria-pressed="true"]{background:var(--terra-600);border-color:var(--terra-600);color:#fff}
+.chip[data-lv="3"][aria-pressed="true"]{background:var(--terra-800);border-color:var(--terra-800);color:#fff}
+.chip.hab[aria-pressed="true"],.chip.opt[aria-pressed="true"]{background:var(--sage);border-color:var(--sage);color:#fff}
+.chip[disabled]{opacity:.45;cursor:not-allowed}
+.sub-h{font-family:var(--font-display);font-weight:600;font-size:1.15rem;margin:0}
+.save-row{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:1.8rem}
+
+/* insight */
+.insight{padding:1.4rem}
+@media(min-width:768px){.insight{padding:1.8rem}}
+.insight.live{border-color:var(--amber)}
+.tagline{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .75rem;border-radius:999px;background:var(--amber);color:var(--ink);font-weight:700;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+.tagline.soft{background:var(--sage-50);color:var(--sage)}
+.callout{background:var(--amber-50);border:1px solid var(--amber-line);border-radius:14px;padding:.95rem 1.05rem;margin-top:1rem;color:var(--ink)}
+.hr{border:0;border-top:1px solid var(--line);margin:1.4rem 0}
+.plist{list-style:none;margin:.8rem 0 0;padding:0;display:grid;gap:.9rem}
+.plist li{display:flex;gap:.75rem;align-items:flex-start;font-size:.97rem;line-height:1.5}
+.plist .ico-bub{width:34px;height:34px;border-radius:10px;background:var(--sage-50);color:var(--sage)}
+.plist .cnt{display:block;color:var(--ink-mute);font-size:.82rem;margin-top:.15rem}
+
+/* chart + history */
+.legend{display:flex;flex-wrap:wrap;gap:.5rem 1.3rem;font-size:.88rem;color:var(--ink-soft);margin:.4rem 0 1rem}
+.legend span{display:inline-flex;align-items:center;gap:.45rem}
+.sw-bar{width:14px;height:14px;border-radius:4px;background:var(--sage);display:inline-block}
+.sw-line{width:20px;height:0;border-top:3px solid var(--terra);display:inline-block;position:relative}
+#chartBox{width:100%;min-height:270px}
+#chartBox svg{display:block;max-width:100%}
+.days{list-style:none;margin:1.6rem 0 0;padding:0;border-top:1px solid var(--line)}
+.day-row{display:grid;gap:.5rem;padding-block:.85rem;border-bottom:1px solid var(--line)}
+@media(min-width:640px){.day-row{grid-template-columns:8.5rem 1fr;align-items:start}}
+.day-date{font-weight:700;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.tag-ex{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.12rem .5rem;border-radius:999px;background:var(--amber-50);color:var(--amber-ink);border:1px solid var(--amber-line)}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.t{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .65rem;border-radius:999px;font-size:.84rem;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.t.l1{background:var(--terra-50);border-color:#EBC3B1;color:var(--terra-800)}
+.t.l2{background:var(--terra-600);border-color:var(--terra-600);color:#fff}
+.t.l3{background:var(--terra-800);border-color:var(--terra-800);color:#fff}
+.t.h{background:var(--sage-50);border-color:#C6DAD1;color:var(--sage)}
+.t.none{color:var(--ink-soft)}
+.stats{display:grid;gap:.9rem;margin:1.1rem 0 1.4rem;padding:0;list-style:none}
+.stats li{display:flex;justify-content:space-between;gap:1rem;font-size:.97rem;padding-bottom:.8rem;border-bottom:1px solid var(--line)}
+.stats li:last-child{border-bottom:0;padding-bottom:0}
+.stats b{font-weight:700;text-align:right}
+
+/* guides */
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem}
+.tab{min-height:46px;padding:.5rem 1.15rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:.96rem;color:var(--ink);cursor:pointer}
+.tab:hover{border-color:#B8AFA2}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cards{display:grid;gap:1.25rem;margin-top:1.6rem}
+.cards>*{min-width:0}
+@media(min-width:720px){.cards.g{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.cards.g{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.cards.s{grid-template-columns:repeat(3,1fr)}}
+.guide{display:flex;flex-direction:column;gap:.7rem;padding:1.4rem}
+.guide p{margin:0}
+.gtag{align-self:flex-start;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.25rem .7rem;border-radius:999px}
+.gtag.calor{background:var(--terra-50);color:var(--terra-800)}
+.gtag.sono{background:var(--sage-50);color:var(--sage)}
+.gtag.alimentacao{background:var(--amber-50);color:var(--amber-ink)}
+.gmeta{font-size:.84rem;color:var(--ink-mute);margin-top:auto}
+
+/* specialists */
+.spec{display:flex;flex-direction:column;gap:.8rem;padding:1.5rem}
+.spec p{margin:0}
+.avatar{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:1.35rem}
+.spec .next{display:flex;align-items:center;gap:.5rem;font-size:.92rem;color:var(--ink-soft)}
+.spec .btn{margin-top:auto}
+.req-list{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.5rem}
+.req-list li{display:flex;gap:.6rem;align-items:center;font-size:.94rem;color:var(--ink-soft)}
+
+/* footer */
+.foot{border-top:1px solid var(--line);padding-block:2.4rem 3rem;color:var(--ink-soft);font-size:.92rem}
+.foot p{margin:.5rem 0 0;max-width:46rem}
+
+/* modal + toast */
+.overlay{position:fixed;inset:0;z-index:100;background:rgba(31,41,51,.55);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.modal{position:relative;background:#fff;border-radius:24px;width:100%;max-width:680px;max-height:100%;overflow:auto;box-shadow:0 30px 80px -20px rgba(0,0,0,.4);font-family:var(--font-body);font-size:17px;line-height:1.6;color:var(--ink)}
+.modal *{box-sizing:border-box}
+.modal-x{position:absolute;top:.8rem;right:.8rem;z-index:2;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.modal-pad{padding:1.6rem 1.25rem 1.5rem}
+@media(min-width:640px){.modal-pad{padding:2.2rem 2.2rem 2rem}}
+.modal h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.5rem,3vw,2rem);line-height:1.15;margin:0;padding-right:2.8rem;text-wrap:balance}
+.modal .eyebrow{margin-bottom:.5rem}
+.tips{margin:1.2rem 0 0;padding:0;list-style:none;display:grid;gap:.85rem}
+.tips li{display:flex;gap:.8rem;align-items:flex-start}
+.tips li i.b{flex:none;width:9px;height:9px;border-radius:50%;background:var(--terra);margin-top:.6rem}
+.doc{white-space:pre-wrap;word-break:break-word;background:#FBFAF7;border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;margin:1.2rem 0 0;max-height:46vh;overflow:auto;font-size:.95rem;line-height:1.6;font-family:var(--font-body)}
+.mact{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.3rem}
+.form{display:grid;gap:1.1rem;margin-top:1.3rem}
+.lbl{display:block;font-weight:700;font-size:.95rem;margin-bottom:.4rem;padding:0}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.inp{width:100%;min-height:50px;padding:.7rem 1rem;border-radius:12px;border:1.5px solid #CFC7BA;background:#fff;color:var(--ink);font-size:1rem}
+textarea.inp{min-height:88px;resize:vertical}
+.inp:focus{border-color:var(--sage);outline:3px solid rgba(46,90,76,.25);outline-offset:0}
+.err{color:#A12B15;font-size:.88rem;margin:.35rem 0 0;font-weight:600}
+.chk{display:flex;gap:.7rem;align-items:flex-start;font-size:.95rem;line-height:1.45}
+.chk input{width:22px;height:22px;margin-top:.1rem;accent-color:var(--sage);flex:none}
+.ok-box{text-align:left}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:120;display:flex;align-items:center;gap:.9rem;background:var(--ink);color:#fff;padding:.75rem 1.1rem;border-radius:14px;box-shadow:0 14px 40px -10px rgba(0,0,0,.45);font-size:.95rem;max-width:calc(100% - 32px);font-family:var(--font-body)}
+.toast button{background:none;border:0;color:var(--amber);font-weight:700;cursor:pointer;min-height:36px;padding:0 .2rem;font-size:.95rem;white-space:nowrap}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<div class="page" id="top">
+
+<header class="hdr">
+  <div class="wrap">
+    <div class="hdr-row">
+      <a href="#top" data-scroll="top" class="logo" aria-label="Superwoman, início">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><defs><radialGradient id="lg1" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#F0C98A"/><stop offset=".55" stop-color="#C85A32"/><stop offset="1" stop-color="#7F3114"/></radialGradient></defs><circle cx="17" cy="17" r="15" fill="url(#lg1)"/><path d="M5 20c4-3 8 2 12-1s8 1 12-2" fill="none" stroke="#FAF7F2" stroke-width="1.6" stroke-linecap="round" opacity=".85"/></svg>
+        <span class="logo-word">Superwoman</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7" aria-label="Principal">
+        <a class="navlink" href="#checkin" data-scroll="checkin">Check-in</a>
+        <a class="navlink" href="#historico" data-scroll="historico">Histórico</a>
+        <a class="navlink" href="#guias" data-scroll="guias">Guias</a>
+        <a class="navlink" href="#especialistas" data-scroll="especialistas">Especialistas</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="lgpdBtn" class="badge-lgpd" type="button" aria-haspopup="dialog"><i data-lucide="shield-check"></i><span>100% Privado<span class="hidden lg:inline"> • Protegido pela LGPD</span></span></button>
+        <button id="menuBtn" class="iconbtn md:hidden" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mnav"><i data-lucide="menu"></i></button>
+      </div>
+    </div>
+    <nav id="mnav" class="mnav md:hidden" hidden aria-label="Menu">
+      <a href="#checkin" data-scroll="checkin">Check-in</a>
+      <a href="#historico" data-scroll="historico">Histórico</a>
+      <a href="#guias" data-scroll="guias">Guias</a>
+      <a href="#especialistas" data-scroll="especialistas">Especialistas</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="pill"><i class="dot"></i>Para mulheres de 45 a 55+ no climatério e na menopausa</p>
+        <h1 class="h1">Entenda seu corpo, alivie os sintomas e viva essa fase com leveza.</h1>
+        <p class="lead">Registre como você está em segundos, descubra quais hábitos da rotina viram gatilhos e leve um resumo claro para conversar com especialistas. Sem formulários longos e sem julgamento.</p>
+        <div class="flex flex-wrap gap-3" style="margin-top:2rem">
+          <button class="btn btn-primary btn-lg" type="button" data-scroll="checkin"><i data-lucide="heart-pulse"></i>Fazer Check-in de Hoje</button>
+          <button class="btn btn-ghost btn-lg" type="button" data-scroll="guias">Ver guias</button>
+        </div>
+        <ul class="trust">
+          <li><span class="ico"><i data-lucide="timer"></i></span><span>Check-in em cerca de 30 segundos</span></li>
+          <li><span class="ico"><i data-lucide="file-text"></i></span><span>Resumo pronto para a consulta</span></li>
+          <li><span class="ico"><i data-lucide="lock"></i></span><span>Dados guardados só neste navegador</span></li>
+        </ul>
+      </div>
+      <div class="orb-col">
+        <div class="orb-wrap" id="orbWrap">
+          <canvas id="orb" role="img" aria-label="Esfera 3D animada que reage ao mouse e muda de cor e ritmo conforme o modo escolhido"></canvas>
+        </div>
+        <div class="seg" role="group" aria-label="Estado da esfera">
+          <button type="button" class="calm" data-mode="calm" aria-pressed="true"><i data-lucide="leaf"></i>Modo Frescor &amp; Equilíbrio</button>
+          <button type="button" class="heat" data-mode="heat" aria-pressed="false"><i data-lucide="flame"></i>Modo Calor / Fogacho</button>
+        </div>
+        <p class="orb-caption" id="orbCaption" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="checkin">
+  <div class="wrap">
+    <div class="sect-head">
+      <div>
+        <p class="eyebrow">Check-in rápido</p>
+        <h2 class="h2">Como você está hoje?</h2>
+        <p class="sect-p">Só toques, sem digitar. Escolha a intensidade de cada sintoma e marque o que aconteceu na sua rotina.</p>
+      </div>
+      <span class="date-pill"><i data-lucide="calendar-days"></i><span id="todayLabel"></span></span>
+    </div>
+    <div class="two-col">
+      <div class="card pad">
+        <h3 class="sub-h">Sintomas de hoje</h3>
+        <p class="fine" style="margin:.25rem 0 0">Toque de novo na mesma intensidade para desmarcar.</p>
+        <div class="sym-rows" id="symRows"></div>
+        <h3 class="sub-h" style="margin-top:1.8rem">Hábitos de hoje</h3>
+        <p class="fine" style="margin:.25rem 0 .9rem">Marque o que aconteceu.</p>
+        <div class="chips" id="habChips"></div>
+        <div class="save-row">
+          <button id="saveBtn" class="btn btn-primary btn-lg" type="button"><i data-lucide="sparkles"></i>Registrar Dia e Analisar</button>
+          <span class="fine" id="saveHint"></span>
+        </div>
+      </div>
+      <div id="insightCard" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="historico">
+  <div class="wrap">
+    <div class="sect-head">
+      <div>
+        <p class="eyebrow">Histórico visual</p>
+        <h2 class="h2">Sua semana em um olhar</h2>
+        <p class="sect-p">Os cinco dias marcados como exemplo já vêm preenchidos para você testar. Cada novo registro entra no gráfico na hora.</p>
+      </div>
+    </div>
+    <div class="two-col wide">
+      <div class="card pad">
+        <h3 class="sub-h">Últimos 7 dias</h3>
+        <div class="legend" aria-hidden="true">
+          <span><i class="sw-bar"></i>Soma dos sintomas (0 a 12)</span>
+          <span><i class="sw-line"></i>Ondas de calor (0 a 3)</span>
+        </div>
+        <div id="chartBox"></div>
+        <ul class="days" id="dayList" aria-label="Registros recentes"></ul>
+      </div>
+      <div class="card pad">
+        <p class="eyebrow">Resumo da semana</p>
+        <ul class="stats" id="statList"></ul>
+        <h3 class="h3">Pronto para a consulta</h3>
+        <p class="mute" style="margin:.5rem 0 1.2rem;font-size:.97rem">Reunimos seu histórico em um texto organizado, com médias, hábitos e padrões. Você revisa e copia.</p>
+        <button id="summaryBtn" class="btn btn-primary" type="button" style="width:100%"><i data-lucide="stethoscope"></i>Gerar Resumo para Consulta Médica</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="guias">
+  <div class="wrap">
+    <div class="sect-head">
+      <div>
+        <p class="eyebrow">Guias confiáveis</p>
+        <h2 class="h2">Revisados por especialistas</h2>
+        <p class="sect-p">Dicas práticas, em linguagem simples, para os desafios mais comuns do climatério. Conteúdo de demonstração neste protótipo.</p>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Filtrar guias" id="guideTabs">
+      <button class="tab" role="tab" type="button" data-cat="todos" aria-selected="true">Todos</button>
+      <button class="tab" role="tab" type="button" data-cat="calor" aria-selected="false">Ondas de Calor</button>
+      <button class="tab" role="tab" type="button" data-cat="sono" aria-selected="false">Sono</button>
+      <button class="tab" role="tab" type="button" data-cat="alimentacao" aria-selected="false">Alimentação</button>
+    </div>
+    <div class="cards g" id="guideGrid" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="sect" id="especialistas">
+  <div class="wrap">
+    <div class="sect-head">
+      <div>
+        <p class="eyebrow">Acesso facilitado</p>
+        <h2 class="h2">Fale com quem entende de climatério</h2>
+        <p class="sect-p">Peça um horário em menos de um minuto. Você escolhe o período, o formato e se quer enviar o resumo dos seus registros.</p>
+      </div>
+    </div>
+    <div class="cards s" id="specGrid" style="margin-top:0"></div>
+    <div id="reqBox" hidden>
+      <h3 class="sub-h" style="margin-top:2rem">Seus pedidos de horário</h3>
+      <ul class="req-list" id="reqList"></ul>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <a href="#top" data-scroll="top" class="logo" aria-label="Superwoman, voltar ao topo"><span class="logo-word">Superwoman</span></a>
+    <p>Protótipo (MVP) de demonstração. Profissionais, horários e guias são fictícios e não substituem atendimento médico. Em emergência, como dor no peito ou falta de ar, ligue 192 (SAMU).</p>
+    <p>Seus registros ficam apenas neste navegador.</p>
+  </div>
+</footer>
+
+</div>
+
+<div id="overlay" class="overlay" hidden>
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+    <button id="modalClose" class="modal-x" type="button" aria-label="Fechar"><i data-lucide="x"></i></button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function pad(n){return n<10?'0'+n:''+n;}
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);}
+function parseYmd(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+var WD=['dom','seg','ter','qua','qui','sex','sáb'];
+function fmtShort(s){var d=parseYmd(s);return WD[d.getDay()]+' '+pad(d.getDate())+'/'+pad(d.getMonth()+1);}
+function fmtFull(s){var d=parseYmd(s);return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear();}
+function f1(n){return (Math.round(n*10)/10).toFixed(1).replace('.',',');}
+function avg(a){var s=0;for(var i=0;i<a.length;i++)s+=a[i];return a.length?s/a.length:0;}
+function ic(name){return '<i data-lucide="'+name+'" aria-hidden="true"></i>';}
+function refreshIcons(){try{if(window.lucide&&window.lucide.createIcons)window.lucide.createIcons();}catch(e){}}
+var rm=false;try{rm=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);}catch(e){}
+
+var mem={};
+function sget(k){var v=null;try{v=window.localStorage.getItem(k);}catch(e){}return v!==null&&v!==undefined?v:(mem[k]||null);}
+function sset(k,v){mem[k]=v;try{window.localStorage.setItem(k,v);}catch(e){}}
+
+/* ---------- data model ---------- */
+var KEY='superwoman-mvp-v1', REQKEY='superwoman-pedidos-v1';
+var INT=['Ausente','Leve','Moderado','Intenso'];
+var INTF=['ausente','leve','moderada','intensa'];
+var SYM=[
+  {k:'calor',label:'Ondas de calor',phrase:'ondas de calor',icon:'flame'},
+  {k:'sono',label:'Insônia / sono ruim',phrase:'sono ruim',icon:'moon'},
+  {k:'humor',label:'Alteração de humor',phrase:'alteração de humor',icon:'cloud-sun'},
+  {k:'cansaco',label:'Cansaço',phrase:'cansaço',icon:'battery-low'}
+];
+var HAB=[
+  {k:'cafe',label:'Café / cafeína',phrase:'café',noun:'Café',icon:'coffee',harm:true,tag:'café'},
+  {k:'estresse',label:'Estresse no dia',phrase:'estresse',noun:'Estresse',icon:'zap',harm:true,tag:'estresse'},
+  {k:'exercicio',label:'Caminhada / exercício',phrase:'caminhada ou exercício',noun:'Exercício',icon:'footprints',harm:false,tag:'exercício'},
+  {k:'agua',label:'Muita água',phrase:'bastante água',noun:'Água',icon:'droplets',harm:false,tag:'água'}
+];
+var SYMK={},HABK={};
+SYM.forEach(function(s){SYMK[s.k]=s;});
+HAB.forEach(function(h){HABK[h.k]=h;});
+var PAIRS=[
+  {h:'cafe',s:'calor'},{h:'cafe',s:'sono'},
+  {h:'estresse',s:'calor'},{h:'estresse',s:'humor'},{h:'estresse',s:'sono'},
+  {h:'exercicio',s:'sono'},{h:'exercicio',s:'cansaco'},{h:'exercicio',s:'humor'},
+  {h:'agua',s:'calor'},{h:'agua',s:'cansaco'}
+];
+
+function seedRecords(){
+  var t=new Date();
+  var rows=[
+    [5,[2,1,1,1],[1,0,1,1]],
+    [4,[3,2,2,2],[1,1,0,0]],
+    [3,[1,1,0,1],[0,0,1,1]],
+    [2,[2,3,2,3],[1,1,0,1]],
+    [1,[1,1,1,0],[0,0,1,1]]
+  ];
+  return rows.map(function(r){
+    return {date:ymd(addDays(t,-r[0])),s:{calor:r[1][0],sono:r[1][1],humor:r[1][2],cansaco:r[1][3]},h:{cafe:!!r[2][0],estresse:!!r[2][1],exercicio:!!r[2][2],agua:!!r[2][3]},seed:true};
+  });
+}
+function clampLv(n){n=parseInt(n,10);if(isNaN(n))return 0;return Math.max(0,Math.min(3,n));}
+function sanitize(arr){
+  var out=[];
+  arr.forEach(function(r){
+    if(!r||typeof r.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(r.date))return;
+    var s=r.s||{},h=r.h||{};
+    out.push({date:r.date,s:{calor:clampLv(s.calor),sono:clampLv(s.sono),humor:clampLv(s.humor),cansaco:clampLv(s.cansaco)},h:{cafe:!!h.cafe,estresse:!!h.estresse,exercicio:!!h.exercicio,agua:!!h.agua},seed:!!r.seed});
+  });
+  return out;
+}
+function byDate(a,b){return a.date<b.date?-1:(a.date>b.date?1:0);}
+var records=[];
+function saveRecords(){sset(KEY,JSON.stringify(records));}
+function loadRecords(){
+  var arr=null;
+  try{arr=JSON.parse(sget(KEY));}catch(e){}
+  arr=Array.isArray(arr)?sanitize(arr):[];
+  if(!arr.length){arr=seedRecords();}
+  arr.sort(byDate);
+  records=arr;
+  saveRecords();
+}
+function todayStr(){return ymd(new Date());}
+function recFor(d){for(var i=0;i<records.length;i++){if(records[i].date===d)return records[i];}return null;}
+function total(r){return r.s.calor+r.s.sono+r.s.humor+r.s.cansaco;}
+
+/* ---------- patterns & insights ---------- */
+function bestPatterns(recs,limit){
+  var best={};
+  PAIRS.forEach(function(p){
+    var H=HABK[p.h],w=[],o=[];
+    recs.forEach(function(r){(r.h[p.h]?w:o).push(r.s[p.s]);});
+    if(w.length<2||o.length<2)return;
+    var aw=avg(w),ao=avg(o),diff=H.harm?aw-ao:ao-aw;
+    if(diff<0.5)return;
+    var item={h:p.h,s:p.s,aw:aw,ao:ao,nw:w.length,no:o.length,diff:diff};
+    if(!best[p.h]||item.diff>best[p.h].diff)best[p.h]=item;
+  });
+  return Object.keys(best).map(function(k){return best[k];}).sort(function(a,b){return b.diff-a.diff;}).slice(0,limit||3);
+}
+function patternText(p){
+  return 'Nos dias com '+HABK[p.h].phrase+', a intensidade média de '+SYMK[p.s].phrase+' foi '+f1(p.aw)+', contra '+f1(p.ao)+' nos dias sem (escala de 0 a 3).';
+}
+function patternsHtml(recs){
+  var ps=bestPatterns(recs,3);
+  if(!ps.length){
+    return '<p class="mute" style="margin:.8rem 0 0;font-size:.97rem">Ainda não há dias suficientes para comparar. Com pelo menos 2 dias com e 2 dias sem cada hábito, os padrões aparecem aqui.</p>';
+  }
+  return '<ul class="plist">'+ps.map(function(p){
+    return '<li><span class="ico-bub">'+ic(HABK[p.h].icon)+'</span><span>'+esc(patternText(p))+'<span class="cnt">'+p.nw+' dias com · '+p.no+' dias sem</span></span></li>';
+  }).join('')+'</ul>';
+}
+var GUIDE_FOR={calor:'g1',sono:'g3',cansaco:'g6'};
+function insightHtml(rec){
+  var head,body,extra='';
+  var syms=SYM.filter(function(s){return rec.s[s.k]>0;});
+  var coinc=[];
+  PAIRS.forEach(function(p){
+    if(HABK[p.h].harm&&rec.h[p.h]&&rec.s[p.s]>0)coinc.push({h:p.h,s:p.s,lv:rec.s[p.s]});
+  });
+  coinc.sort(function(a,b){return b.lv-a.lv;});
+  var prior=records.filter(function(r){return r.date!==rec.date;});
+  var top=null;
+  syms.forEach(function(s){if(!top||rec.s[s.k]>rec.s[top.k])top=s;});
+
+  if(!syms.length){
+    head='Um dia mais leve';
+    body=(rec.h.exercicio||rec.h.agua)
+      ?'Você não marcou sintomas e registrou '+(rec.h.exercicio&&rec.h.agua?'movimento e bastante água':(rec.h.exercicio?'movimento':'bastante água'))+'. Vale repetir amanhã e ver se o padrão se mantém.'
+      :'Nenhum sintoma marcado hoje. Registrar os dias tranquilos também ajuda a enxergar o que funciona para você.';
+  }else if(coinc.length){
+    var c=coinc[0],H=HABK[c.h],S=SYMK[c.s];
+    head=H.noun+' e '+S.phrase+' no mesmo dia';
+    var pr=prior.filter(function(r){return r.h[c.h];});
+    var hit=pr.filter(function(r){return r.s[c.s]>=2;}).length;
+    body='Hoje você marcou '+H.phrase+' e '+S.phrase+' com intensidade '+INTF[c.lv]+'. ';
+    body+=pr.length
+      ?'Nos seus registros anteriores com '+H.phrase+', houve '+S.phrase+' com intensidade moderada ou intensa em '+hit+' de '+pr.length+' '+(pr.length===1?'dia':'dias')+'.'
+      :'É o primeiro dia com esse hábito registrado, então ainda não dá para comparar.';
+    extra=c.h==='cafe'
+      ?'Uma ideia para testar: reduzir a cafeína depois do almoço por alguns dias e comparar os registros.'
+      :'Uma pausa de respiração de 2 minutos ou uma caminhada curta pode ajudar. Observe como será amanhã.';
+    if(coinc.length>1){
+      extra+=' Também coincidiram: '+coinc.slice(1).map(function(o){return HABK[o.h].phrase+' e '+SYMK[o.s].phrase;}).join('; ')+'.';
+    }
+  }else{
+    head='Seu registro de hoje foi salvo';
+    body='Você marcou '+syms.map(function(s){return s.phrase+' ('+INTF[rec.s[s.k]]+')';}).join(', ')+'. Sem café nem estresse marcados, vale observar outros gatilhos, como calor no ambiente, álcool e refeições pesadas à noite.';
+    if(rec.h.exercicio&&rec.s.sono<=1)extra='Dia de movimento com sono leve: um bom sinal para repetir.';
+  }
+  var care='';
+  if(rec.s.humor>=3){
+    care='<div class="callout" style="margin-top:.9rem">Se a tristeza ou a ansiedade estiverem pesando, converse com um profissional de saúde. Você não precisa passar por isso sozinha. O CVV atende pelo 188, 24 horas.</div>';
+  }
+  var gid=top&&GUIDE_FOR[top.k];
+  var guideBtn='';
+  if(gid){
+    var g=GUIDES.filter(function(x){return x.id===gid;})[0];
+    if(g)guideBtn='<button class="btn-link" type="button" data-guide="'+g.id+'">'+ic('book-open')+'Ler: '+esc(g.title)+'</button>';
+  }
+  return '<div class="card insight live">'+
+    '<span class="tagline">'+ic('sparkles')+'Insight de hoje</span>'+
+    '<h3 class="h3" style="margin-top:.9rem">'+esc(head)+'</h3>'+
+    '<p style="margin:.6rem 0 0">'+esc(body)+'</p>'+
+    (extra?'<div class="callout">'+esc(extra)+'</div>':'')+care+
+    (guideBtn?'<div style="margin-top:.6rem">'+guideBtn+'</div>':'')+
+    '<hr class="hr">'+
+    '<h4 class="sub-h">Padrões nos seus registros</h4>'+patternsHtml(records)+
+    '<p class="fine" style="margin:1.1rem 0 0">São padrões dos seus próprios registros, não um diagnóstico. Leve o resumo para sua médica.</p>'+
+    '</div>';
+}
+function placeholderInsightHtml(){
+  return '<div class="card insight">'+
+    '<span class="tagline soft">'+ic('sparkles')+'Seu insight</span>'+
+    '<h3 class="h3" style="margin-top:.9rem">Faça o check-in e veja o que se repete</h3>'+
+    '<p class="mute" style="margin:.6rem 0 0">Ao registrar o dia, cruzamos seus hábitos com os sintomas e mostramos o que pode estar ligado.</p>'+
+    '<hr class="hr">'+
+    '<h4 class="sub-h">Padrões que já aparecem</h4>'+patternsHtml(records)+
+    '<p class="fine" style="margin:1.1rem 0 0">São padrões dos seus próprios registros, não um diagnóstico.</p>'+
+    '</div>';
+}
+
+/* ---------- check-in ---------- */
+var sel={calor:0,sono:0,humor:0,cansaco:0},hab={cafe:false,estresse:false,exercicio:false,agua:false};
+function loadSelFromToday(){
+  var r=recFor(todayStr());
+  sel={calor:0,sono:0,humor:0,cansaco:0};hab={cafe:false,estresse:false,exercicio:false,agua:false};
+  if(r){SYM.forEach(function(s){sel[s.k]=r.s[s.k];});HAB.forEach(function(h){hab[h.k]=!!r.h[h.k];});}
+}
+function renderCheckin(){
+  var html='';
+  SYM.forEach(function(s){
+    html+='<div class="sym-row"><div class="sym-name"><span class="ico-bub">'+ic(s.icon)+'</span><span>'+esc(s.label)+'</span></div>'+
+      '<div class="chips" role="group" aria-label="Intensidade de '+esc(s.label)+'">'+
+      [1,2,3].map(function(lv){return '<button type="button" class="chip" data-sym="'+s.k+'" data-lv="'+lv+'" aria-pressed="'+(sel[s.k]===lv)+'">'+INT[lv]+'</button>';}).join('')+
+      '</div></div>';
+  });
+  $('symRows').innerHTML=html;
+  $('habChips').innerHTML=HAB.map(function(h){
+    return '<button type="button" class="chip hab" data-hab="'+h.k+'" aria-pressed="'+(!!hab[h.k])+'">'+ic(h.icon)+esc(h.label)+'</button>';
+  }).join('');
+  updateSaveHint();
+  refreshIcons();
+}
+function updateSaveHint(){
+  $('saveHint').textContent=recFor(todayStr())?'Hoje já está registrado. Ajuste e registre de novo para atualizar.':'Leva menos de 30 segundos.';
+}
+function onCheckinClick(e){
+  var b=e.target.closest('[data-sym]');
+  if(b){
+    var k=b.getAttribute('data-sym'),lv=parseInt(b.getAttribute('data-lv'),10);
+    sel[k]=(sel[k]===lv)?0:lv;
+    var sibs=b.parentNode.querySelectorAll('[data-sym]');
+    for(var i=0;i<sibs.length;i++)sibs[i].setAttribute('aria-pressed',String(sel[k]===parseInt(sibs[i].getAttribute('data-lv'),10)));
+    return true;
+  }
+  b=e.target.closest('[data-hab]');
+  if(b){
+    var hk=b.getAttribute('data-hab');
+    hab[hk]=!hab[hk];
+    b.setAttribute('aria-pressed',String(hab[hk]));
+    return true;
+  }
+  return false;
+}
+function saveToday(){
+  var d=todayStr();
+  var rec={date:d,s:{calor:sel.calor,sono:sel.sono,humor:sel.humor,cansaco:sel.cansaco},h:{cafe:!!hab.cafe,estresse:!!hab.estresse,exercicio:!!hab.exercicio,agua:!!hab.agua},seed:false};
+  var found=false;
+  for(var i=0;i<records.length;i++){if(records[i].date===d){records[i]=rec;found=true;}}
+  if(!found)records.push(rec);
+  records.sort(byDate);
+  saveRecords();
+  renderHistory();
+  updateSaveHint();
+  $('insightCard').innerHTML=insightHtml(rec);
+  refreshIcons();
+  toast('Dia registrado. O gráfico da semana foi atualizado.','Ver gráfico',function(){goTo('historico');});
+  if(window.innerWidth<1024){
+    var c=$('insightCard');
+    try{c.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});}catch(e){}
+  }
+}
+
+/* ---------- chart ---------- */
+function renderChart(){
+  var box=$('chartBox');
+  var W=Math.max(300,Math.min(760,Math.floor(box.clientWidth||600)));
+  var H=270,narrow=W<460;
+  var m={l:narrow?30:38,r:narrow?30:42,t:26,b:48};
+  var iw=W-m.l-m.r,ih=H-m.t-m.b,slot=iw/7,bw=Math.min(40,slot*0.54);
+  function yL(v){return m.t+ih-(v/12)*ih;}
+  function yR(v){return m.t+ih-(v/3)*ih;}
+  var today=new Date(),days=[];
+  for(var i=6;i>=0;i--){var dt=addDays(today,-i),ds=ymd(dt);days.push({ds:ds,dt:dt,rec:recFor(ds),isToday:i===0});}
+  var g='';
+  var ticksL=[0,4,8,12],ticksR=[0,1,2,3];
+  for(var t=0;t<4;t++){
+    var y=yL(ticksL[t]);
+    g+='<line x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y+'" y2="'+y+'" stroke="#E8E2D9" stroke-width="1"/>';
+    g+='<text x="'+(m.l-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#52606D">'+ticksL[t]+'</text>';
+    g+='<text x="'+(W-m.r+8)+'" y="'+(y+4)+'" text-anchor="start" font-size="11" fill="#9A3F1E">'+ticksR[t]+'</text>';
+  }
+  g+='<text x="'+(m.l-8)+'" y="12" text-anchor="end" font-size="11" font-weight="600" fill="#52606D">Soma</text>';
+  g+='<text x="'+(W-m.r+8)+'" y="12" text-anchor="start" font-size="11" font-weight="600" fill="#9A3F1E">Calor</text>';
+  var pts=[];
+  days.forEach(function(d,idx){
+    var cx=m.l+slot*idx+slot/2,x=cx-bw/2;
+    var label=d.isToday?'hoje':WD[d.dt.getDay()];
+    var dnum=narrow?pad(d.dt.getDate()):pad(d.dt.getDate())+'/'+pad(d.dt.getMonth()+1);
+    g+='<text x="'+cx+'" y="'+(H-m.b+18)+'" text-anchor="middle" font-size="12" font-weight="'+(d.isToday?700:500)+'" fill="'+(d.isToday?'#1F2933':'#52606D')+'">'+label+'</text>';
+    g+='<text x="'+cx+'" y="'+(H-m.b+33)+'" text-anchor="middle" font-size="11" fill="#7B8794">'+dnum+'</text>';
+    var base=m.t+ih;
+    if(!d.rec){
+      g+='<line x1="'+x+'" x2="'+(x+bw)+'" y1="'+(base-1)+'" y2="'+(base-1)+'" stroke="#C9C1B5" stroke-width="2" stroke-dasharray="4 4"/>';
+      return;
+    }
+    var tot=total(d.rec),y0=yL(tot),h=base-y0,r=Math.min(6,h);
+    if(h<1.5){
+      g+='<rect x="'+x+'" y="'+(base-3)+'" width="'+bw+'" height="3" rx="1.5" fill="#2E5A4C"/>';
+    }else{
+      g+='<path d="M'+x+','+base+' V'+(y0+r)+' Q'+x+','+y0+' '+(x+r)+','+y0+' H'+(x+bw-r)+' Q'+(x+bw)+','+y0+' '+(x+bw)+','+(y0+r)+' V'+base+' Z" fill="#2E5A4C"/>';
+    }
+    var hy=yR(d.rec.s.calor);
+    var near=Math.abs(hy-y0)<16;
+    var ly=near?Math.min(y0,hy)-10:y0-7;
+    g+='<text x="'+cx+'" y="'+ly+'" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2933">'+tot+'</text>';
+    pts.push({x:cx,y:hy});
+  });
+  if(pts.length>1){
+    g+='<polyline points="'+pts.map(function(p){return p.x.toFixed(1)+','+p.y.toFixed(1);}).join(' ')+'" fill="none" stroke="#C85A32" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+  }
+  pts.forEach(function(p){g+='<circle cx="'+p.x+'" cy="'+p.y+'" r="5" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>';});
+  box.innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Gráfico dos últimos 7 dias. Barras mostram a soma dos sintomas de 0 a 12 e a linha mostra a intensidade das ondas de calor de 0 a 3." style="font-family:Figtree,system-ui,sans-serif"><title>Sintomas dos últimos 7 dias</title>'+g+'</svg>';
+}
+var lastChartW=0;
+function renderDayList(){
+  var list=records.slice().sort(byDate).reverse().slice(0,7);
+  $('dayList').innerHTML=list.map(function(r){
+    var symTags=SYM.filter(function(s){return r.s[s.k]>0;}).map(function(s){return '<span class="t l'+r.s[s.k]+'">'+esc(s.phrase.charAt(0).toUpperCase()+s.phrase.slice(1))+' · '+INT[r.s[s.k]]+'</span>';}).join('');
+    if(!symTags)symTags='<span class="t none">Sem sintomas</span>';
+    var habTags=HAB.filter(function(h){return r.h[h.k];}).map(function(h){return '<span class="t h">'+esc(h.tag)+'</span>';}).join('');
+    return '<li class="day-row"><div class="day-date">'+esc(fmtShort(r.date))+(r.seed?'<span class="tag-ex">exemplo</span>':'')+'</div><div class="tags">'+symTags+habTags+'</div></li>';
+  }).join('');
+}
+function renderStats(){
+  var today=new Date(),from=ymd(addDays(today,-6)),to=ymd(today);
+  var wk=records.filter(function(r){return r.date>=from&&r.date<=to;});
+  var li=function(a,b){return '<li><span class="mute">'+a+'</span><b>'+b+'</b></li>';};
+  if(!wk.length){$('statList').innerHTML=li('Registros','nenhum nesta semana');return;}
+  var hard=wk[0];wk.forEach(function(r){if(total(r)>total(hard))hard=r;});
+  var cnt={};HAB.forEach(function(h){cnt[h.k]=0;});
+  wk.forEach(function(r){HAB.forEach(function(h){if(r.h[h.k])cnt[h.k]++;});});
+  var topH=HAB[0];HAB.forEach(function(h){if(cnt[h.k]>cnt[topH.k])topH=h;});
+  $('statList').innerHTML=
+    li('Registros',wk.length+' de 7 dias')+
+    li('Soma média por dia',f1(avg(wk.map(total)))+' de 12')+
+    li('Dia mais difícil',esc(fmtShort(hard.date))+' ('+total(hard)+')')+
+    li('Hábito mais frequente',cnt[topH.k]?esc(topH.tag)+' ('+cnt[topH.k]+'×)':'nenhum');
+}
+function renderHistory(){renderChart();renderDayList();renderStats();}
+
+/* ---------- doctor summary ---------- */
+function buildSummary(){
+  var recs=records.slice().sort(byDate),n=recs.length,L=[];
+  var now=new Date();
+  L.push('RESUMO PARA CONSULTA – SUPERWOMAN');
+  L.push('Gerado em '+fmtFull(ymd(now))+' às '+pad(now.getHours())+':'+pad(now.getMinutes()));
+  L.push('Período: '+fmtFull(recs[0].date)+' a '+fmtFull(recs[n-1].date)+' ('+n+(n===1?' registro':' registros')+')');
+  L.push('');
+  L.push('SINTOMAS (0 = ausente, 1 = leve, 2 = moderado, 3 = intenso)');
+  SYM.forEach(function(s){
+    var v=recs.map(function(r){return r.s[s.k];});
+    var present=v.filter(function(x){return x>0;}).length,intense=v.filter(function(x){return x===3;}).length;
+    L.push('• '+s.label+': média '+f1(avg(v))+' · presente em '+present+' de '+n+' dias · dias intensos: '+intense);
+  });
+  L.push('');
+  L.push('HÁBITOS REGISTRADOS');
+  HAB.forEach(function(h){
+    var c=recs.filter(function(r){return r.h[h.k];}).length;
+    L.push('• '+h.label+': '+c+' de '+n+' dias');
+  });
+  L.push('');
+  L.push('PADRÕES OBSERVADOS NOS REGISTROS');
+  var ps=bestPatterns(recs,4);
+  if(!ps.length){L.push('• Ainda não há dias suficientes para comparar hábitos e sintomas.');}
+  else ps.forEach(function(p){L.push('• '+patternText(p)+' ('+p.nw+' dias com e '+p.no+' sem)');});
+  L.push('');
+  L.push('DIA A DIA');
+  recs.forEach(function(r){
+    var s=SYM.filter(function(x){return r.s[x.k]>0;}).map(function(x){return x.label+': '+INTF[r.s[x.k]];}).join('; ')||'sem sintomas';
+    var h=HAB.filter(function(x){return r.h[x.k];}).map(function(x){return x.tag;}).join(', ')||'nenhum';
+    L.push(fmtShort(r.date)+' – '+s+' | hábitos: '+h+(r.seed?' [exemplo]':''));
+  });
+  L.push('');
+  L.push('Observação: dados de autorregistro, sem valor de diagnóstico. Registros marcados como exemplo vêm do protótipo.');
+  return L.join('\n');
+}
+function summaryModal(){
+  var txt=buildSummary();
+  openModal('<div class="modal-pad"><p class="eyebrow">Para levar à consulta</p><h2 id="modalTitle">Resumo para consulta médica</h2>'+
+    '<p class="mute" style="margin:.7rem 0 0;font-size:.97rem">Revise o texto e copie para enviar à sua médica por mensagem ou e-mail, ou para guardar em uma nota.</p>'+
+    '<div class="doc" id="sumText" tabindex="0">'+esc(txt)+'</div>'+
+    '<div class="mact"><button id="copyBtn" class="btn btn-primary" type="button">'+ic('copy')+'<span>Copiar Resumo</span></button><button class="btn btn-ghost" type="button" data-close>Fechar</button></div>'+
+    '<p class="fine" style="margin:1rem 0 0">O resumo só sai daqui se você copiar. Nada é enviado automaticamente.</p></div>');
+  $('copyBtn').setAttribute('data-text-len',String(txt.length));
+  summaryText=txt;
+}
+var summaryText='';
+function copySummary(){
+  var btn=$('copyBtn');if(!btn)return;
+  var lab=btn.querySelector('span');
+  function ok(){
+    btn.innerHTML=ic('check')+'<span>Copiado!</span>';refreshIcons();
+    setTimeout(function(){var b=$('copyBtn');if(b){b.innerHTML=ic('copy')+'<span>Copiar Resumo</span>';refreshIcons();}},2300);
+  }
+  function selectPre(){
+    var el=$('sumText');if(!el)return;
+    try{var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}catch(e){}
+    if(lab)lab.textContent='Selecione e copie (Ctrl+C)';
+  }
+  function fallback(){
+    var done=false;
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=summaryText;ta.setAttribute('readonly','');
+      ta.style.cssText='position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+      document.body.appendChild(ta);ta.select();
+      done=document.execCommand('copy');
+      document.body.removeChild(ta);
+    }catch(e){done=false;}
+    if(done)ok();else selectPre();
+  }
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(summaryText).then(ok,fallback);}
+    else fallback();
+  }catch(e){fallback();}
+}
+
+/* ---------- guides ---------- */
+var GUIDES=[
+  {id:'g1',cat:'calor',catLabel:'Ondas de calor',title:'Fogacho chegando: o que fazer na hora',min:4,rev:'Dra. Helena Barbosa, ginecologista',
+   excerpt:'Passos simples para atravessar uma onda de calor com mais tranquilidade.',
+   intro:'Um fogacho costuma durar de poucos segundos a alguns minutos. Ter um pequeno roteiro ajuda o corpo e a mente a baixar o ritmo.',
+   tips:['Respire devagar: inspire pelo nariz contando até 4 e solte pela boca contando até 6. Repita por 2 minutos.','Refresque os pontos de calor: água fria nos pulsos, na nuca e no rosto.','Use roupas em camadas de algodão ou linho, fáceis de tirar e colocar.','Deixe um leque ou ventilador portátil na bolsa e uma garrafa de água gelada por perto.','Anote no Superwoman o que você estava fazendo. Com o tempo, o padrão aparece.'],
+   alert:'Converse com sua médica se os fogachos atrapalharem seu dia ou seu sono com frequência. Existem tratamentos, hormonais e não hormonais, que ela pode avaliar com você.'},
+  {id:'g2',cat:'calor',catLabel:'Ondas de calor',title:'Gatilhos comuns das ondas de calor',min:5,rev:'Dra. Helena Barbosa, ginecologista',
+   excerpt:'Café, álcool, estresse e ambiente quente costumam estar na lista. O seu pode ser diferente.',
+   intro:'Cada mulher tem gatilhos próprios. Descobrir os seus muda bastante a rotina.',
+   tips:['Cafeína e álcool: reduza um de cada vez por alguns dias e compare os registros.','Comidas muito quentes ou picantes: observe se o calor vem logo depois da refeição.','Estresse e ansiedade: pausas curtas de respiração durante o dia ajudam a diminuir os picos.','Ambiente: prefira quarto ventilado, cobertas leves e evite banhos muito quentes à noite.','Cigarro: fumar costuma piorar os sintomas. Peça apoio para parar, se quiser.'],
+   alert:'Calor súbito com suor intenso, palpitações fortes ou dor no peito precisa de avaliação médica. Em caso de dor no peito ou falta de ar, ligue 192 (SAMU).'},
+  {id:'g3',cat:'sono',catLabel:'Sono',title:'Dormir melhor no climatério',min:5,rev:'Dr. Rafael Almeida, médico do sono',
+   excerpt:'Rotina, temperatura e luz: ajustes pequenos que somam ao longo da semana.',
+   intro:'As mudanças hormonais podem fragmentar o sono. Ajustar o ambiente e a rotina costuma ajudar bastante.',
+   tips:['Quarto fresco, escuro e silencioso. Roupa de cama leve e respirável faz diferença.','Horários parecidos para deitar e levantar, inclusive no fim de semana.','Cafeína só até o começo da tarde. À noite, prefira chás sem cafeína.','Telas fora da cama pelo menos 30 minutos antes de dormir.','Jantar leve e sem exagero de álcool, que costuma fragmentar o sono.'],
+   alert:'Se a dificuldade para dormir acontece 3 vezes por semana ou mais, por mais de 3 meses, procure um médico. Ronco alto com pausas na respiração também merece avaliação.'},
+  {id:'g4',cat:'sono',catLabel:'Sono',title:'Acordei de madrugada. E agora?',min:4,rev:'Dr. Rafael Almeida, médico do sono',
+   excerpt:'O que tentar quando o sono vai embora no meio da noite.',
+   intro:'Acordar entre 2h e 4h da manhã é comum nessa fase, muitas vezes junto com um fogacho noturno.',
+   tips:['Evite olhar o relógio. Contar as horas aumenta a ansiedade.','Refresque-se: tire uma camada de coberta e beba um gole de água.','Faça a respiração 4-6 por alguns minutos, com luz fraca.','Se passar de uns 20 minutos acordada, vá para outro cômodo e faça algo calmo, como ler com luz suave, até o sono voltar.','Evite celular e notícias nesse momento.'],
+   alert:'Se você acorda com o coração acelerado, falta de ar ou muita angústia com frequência, converse com sua médica.'},
+  {id:'g5',cat:'alimentacao',catLabel:'Alimentação',title:'Alimentação para ossos e coração',min:6,rev:'Marina Teixeira, nutricionista',
+   excerpt:'Depois da menopausa, cálcio, vitamina D e proteína ganham importância.',
+   intro:'A queda do estrogênio acelera a perda de massa óssea e muda o risco cardiovascular. A comida é uma aliada nessa fase.',
+   tips:['Fontes de cálcio: leite e derivados, sardinha, couve, brócolis e tofu.','Vitamina D: alguns minutos de sol da manhã, com cuidado, e alimentos como ovos e peixes. Suplemento só com orientação.','Proteína em todas as refeições (ovos, feijão, peixe, frango, iogurte) ajuda a manter os músculos.','Fibras, frutas, legumes e grãos integrais cuidam do intestino e do coração.','Reduza sal, ultraprocessados e açúcar em excesso.'],
+   alert:'Antes de começar qualquer suplemento, converse com sua médica ou nutricionista. Exames de vitamina D e densitometria óssea podem ser indicados.'},
+  {id:'g6',cat:'alimentacao',catLabel:'Alimentação',title:'Hidratação e energia ao longo do dia',min:4,rev:'Marina Teixeira, nutricionista',
+   excerpt:'Água, refeições regulares e proteína no café da manhã ajudam contra o cansaço.',
+   intro:'O cansaço dessa fase tem várias causas. A rotina de alimentação é uma das que você pode ajustar.',
+   tips:['Leve uma garrafa de água e beba aos poucos ao longo do dia, não só quando sentir sede.','Não pule refeições. Intervalos longos derrubam a energia e pioram a irritação.','Inclua proteína no café da manhã: ovos, iogurte, queijo branco ou pasta de grão-de-bico.','Café e doces à tarde dão energia curta e podem piorar o sono. Prefira uma fruta com castanhas.','Uma caminhada de 20 a 30 minutos, na maioria dos dias, melhora energia, humor e sono.'],
+   alert:'Cansaço intenso e persistente, falta de ar ou palidez podem ter outras causas, como anemia ou problemas de tireoide. Peça exames à sua médica.'}
+];
+var guideCat='todos';
+function renderGuides(){
+  var list=GUIDES.filter(function(g){return guideCat==='todos'||g.cat===guideCat;});
+  $('guideGrid').innerHTML=list.map(function(g){
+    return '<article class="card guide"><span class="gtag '+g.cat+'">'+esc(g.catLabel)+'</span><h3 class="h3">'+esc(g.title)+'</h3><p class="mute" style="font-size:.97rem">'+esc(g.excerpt)+'</p>'+
+      '<p class="gmeta">'+g.min+' min de leitura · Revisão: '+esc(g.rev)+'</p>'+
+      '<div><button class="btn-link" type="button" data-guide="'+g.id+'">Ler guia completo '+ic('arrow-right')+'</button></div></article>';
+  }).join('');
+  refreshIcons();
+}
+function guideModal(id){
+  var g=GUIDES.filter(function(x){return x.id===id;})[0];if(!g)return;
+  openModal('<div class="modal-pad"><span class="gtag '+g.cat+'">'+esc(g.catLabel)+'</span>'+
+    '<h2 id="modalTitle" style="margin-top:.8rem">'+esc(g.title)+'</h2>'+
+    '<p class="fine" style="margin:.6rem 0 0">'+g.min+' min de leitura · Revisão: '+esc(g.rev)+' (exemplo)</p>'+
+    '<p style="margin:1.1rem 0 0">'+esc(g.intro)+'</p>'+
+    '<ul class="tips">'+g.tips.map(function(t){return '<li><i class="b"></i><span>'+esc(t)+'</span></li>';}).join('')+'</ul>'+
+    '<div class="callout" style="margin-top:1.4rem"><b>Quando procurar ajuda.</b> '+esc(g.alert)+'</div>'+
+    '<div class="mact"><button class="btn btn-primary" type="button" data-scroll="checkin" data-close>'+ic('heart-pulse')+'Fazer meu check-in</button><button class="btn btn-ghost" type="button" data-close>Fechar</button></div>'+
+    '<p class="fine" style="margin:1rem 0 0">Conteúdo educativo de demonstração. Não substitui consulta médica.</p></div>');
+}
+
+/* ---------- specialists & booking ---------- */
+var SPECS=[
+  {id:'s1',name:'Dra. Helena Barbosa',initials:'HB',role:'Ginecologista',focus:'Climatério, menopausa e avaliação de terapias hormonais e não hormonais.',next:'quarta, 14h',formats:['Online','Presencial'],tone:'background:var(--terra-50);color:var(--terra-800)'},
+  {id:'s2',name:'Marina Teixeira',initials:'MT',role:'Nutricionista',focus:'Alimentação, composição corporal e saúde dos ossos na pós-menopausa.',next:'terça, 9h',formats:['Online'],tone:'background:var(--sage-50);color:var(--sage)'},
+  {id:'s3',name:'Dr. Rafael Almeida',initials:'RA',role:'Especialista em Sono',focus:'Insônia, sono fragmentado e rotina de sono durante o climatério.',next:'quinta, 18h',formats:['Online'],tone:'background:var(--amber-50);color:var(--amber-ink)'}
+];
+function renderSpecs(){
+  $('specGrid').innerHTML=SPECS.map(function(s){
+    return '<article class="card spec"><div class="avatar" style="'+s.tone+'" aria-hidden="true">'+s.initials+'</div>'+
+      '<div><h3 class="h3">'+esc(s.name)+'</h3><p class="mute" style="font-weight:600;margin-top:.15rem">'+esc(s.role)+'</p></div>'+
+      '<p class="mute" style="font-size:.97rem">'+esc(s.focus)+'</p>'+
+      '<p class="next">'+ic('calendar-clock')+'Próximo horário: '+esc(s.next)+' · '+esc(s.formats.join(' ou '))+'</p>'+
+      '<button class="btn btn-primary" type="button" data-book="'+s.id+'">Solicitar Horário</button></article>';
+  }).join('');
+}
+var requests=[];
+function loadRequests(){var a=null;try{a=JSON.parse(sget(REQKEY));}catch(e){}requests=Array.isArray(a)?a:[];}
+function saveRequests(){sset(REQKEY,JSON.stringify(requests));}
+function renderRequests(){
+  $('reqBox').hidden=!requests.length;
+  $('reqList').innerHTML=requests.slice().reverse().slice(0,4).map(function(r){
+    return '<li>'+ic('check-circle')+'<span>'+esc(r.spec)+' · '+esc(r.format)+' · '+esc(r.period)+' · pedido de '+esc(r.when)+'</span></li>';
+  }).join('');
+  refreshIcons();
+}
+var bk={spec:null,period:'',format:'Online'};
+function bookingModal(id){
+  var sp=SPECS.filter(function(x){return x.id===id;})[0];if(!sp)return;
+  bk={spec:sp,period:'',format:'Online'};
+  var periods=['Manhã','Tarde','Noite'];
+  openModal('<div class="modal-pad"><p class="eyebrow">Pré-agendamento</p><h2 id="modalTitle">Solicitar horário com '+esc(sp.name)+'</h2>'+
+    '<p class="mute" style="margin:.6rem 0 0;font-size:.97rem">'+esc(sp.role)+' · próximo horário sugerido: '+esc(sp.next)+'</p>'+
+    '<form id="bookForm" class="form" novalidate>'+
+      '<div><label class="lbl" for="bkName">Seu nome</label><input id="bkName" class="inp" type="text" autocomplete="name"><p class="err" id="errName" hidden></p></div>'+
+      '<div><label class="lbl" for="bkContact">WhatsApp ou e-mail para confirmação</label><input id="bkContact" class="inp" type="text" autocomplete="email"><p class="err" id="errContact" hidden></p></div>'+
+      '<fieldset><legend class="lbl">Melhor período</legend><div class="chips" id="bkPeriod">'+periods.map(function(p){return '<button type="button" class="chip opt" data-period="'+p+'" aria-pressed="false">'+p+'</button>';}).join('')+'</div><p class="err" id="errPeriod" hidden></p></fieldset>'+
+      '<fieldset><legend class="lbl">Formato</legend><div class="chips" id="bkFormat">'+['Online','Presencial'].map(function(f){var off=sp.formats.indexOf(f)<0;return '<button type="button" class="chip opt" data-format="'+f+'" aria-pressed="'+(f==='Online')+'"'+(off?' disabled title="Não disponível para este profissional"':'')+'>'+f+'</button>';}).join('')+'</div></fieldset>'+
+      '<div><label class="lbl" for="bkMsg">Quer contar em uma frase o motivo? (opcional)</label><textarea id="bkMsg" class="inp" maxlength="240" placeholder="Ex.: ondas de calor à noite e sono picado"></textarea></div>'+
+      '<label class="chk" for="bkAttach"><input id="bkAttach" type="checkbox" checked><span>Incluir o resumo dos meus registros neste pedido</span></label>'+
+      '<div><label class="chk" for="bkConsent"><input id="bkConsent" type="checkbox"><span>Autorizo o uso destes dados para organizar meu agendamento, conforme a LGPD.</span></label><p class="err" id="errConsent" hidden></p></div>'+
+      '<div class="mact" style="margin-top:.2rem"><button class="btn btn-primary btn-lg" type="submit">'+ic('send')+'Enviar pedido</button><button class="btn btn-ghost" type="button" data-close>Cancelar</button></div>'+
+    '</form></div>');
+}
+function showErr(id,msg){var e=$(id);if(!e)return;e.textContent=msg||'';e.hidden=!msg;}
+function submitBooking(){
+  var name=$('bkName').value.trim(),contact=$('bkContact').value.trim(),consent=$('bkConsent').checked;
+  var okName=name.length>=2;
+  var email=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact);
+  var digits=contact.replace(/\D/g,'');
+  var okContact=email||(digits.length>=10&&digits.length<=13&&/^[\d\s()+\-.]+$/.test(contact));
+  showErr('errName',okName?'':'Digite seu nome para o pedido.');
+  showErr('errContact',okContact?'':'Informe um WhatsApp com DDD ou um e-mail válido.');
+  showErr('errPeriod',bk.period?'':'Escolha um período.');
+  showErr('errConsent',consent?'':'Precisamos da sua autorização para continuar.');
+  if(!(okName&&okContact&&bk.period&&consent)){
+    var first=!okName?'bkName':(!okContact?'bkContact':null);
+    if(first)$(first).focus();
+    return;
+  }
+  var now=new Date();
+  requests.push({spec:bk.spec.name,format:bk.format,period:bk.period,when:pad(now.getDate())+'/'+pad(now.getMonth()+1)+' '+pad(now.getHours())+':'+pad(now.getMinutes())});
+  saveRequests();renderRequests();
+  var attach=$('bkAttach').checked;
+  $('modalBody').innerHTML='<div class="modal-pad ok-box"><span class="tagline soft">'+ic('check')+'Pedido registrado</span>'+
+    '<h2 id="modalTitle" style="margin-top:.9rem">Tudo certo, '+esc(name.split(' ')[0])+'.</h2>'+
+    '<p style="margin:.8rem 0 0">Seu pedido para <b>'+esc(bk.spec.name)+'</b> ('+esc(bk.format)+', período da '+esc(bk.period.toLowerCase())+') foi salvo'+(attach?', com o resumo dos seus registros incluído':'')+'.</p>'+
+    '<div class="callout">Este é um protótipo: o pedido ficou guardado só neste navegador e ninguém recebeu seus dados. Em um serviço real, a equipe confirmaria o horário pelo contato informado.</div>'+
+    '<div class="mact"><button class="btn btn-primary" type="button" data-close>Fechar</button></div></div>';
+  refreshIcons();
+  var t=$('modalTitle');if(t){t.setAttribute('tabindex','-1');t.focus();}
+}
+
+/* ---------- LGPD ---------- */
+function lgpdModal(){
+  openModal('<div class="modal-pad"><span class="tagline">'+ic('shield-check')+'100% Privado</span>'+
+    '<h2 id="modalTitle" style="margin-top:.9rem">Sua privacidade em primeiro lugar</h2>'+
+    '<ul class="tips">'+
+      '<li><i class="b"></i><span><b>Seus registros ficam só neste navegador.</b> O protótipo não envia nada para servidores.</span></li>'+
+      '<li><i class="b"></i><span><b>Você decide o que compartilhar.</b> O resumo para consulta só sai daqui quando você copia.</span></li>'+
+      '<li><i class="b"></i><span><b>Dados de saúde são dados sensíveis.</b> Pela LGPD (art. 5º, II), por isso pedimos consentimento específico antes de qualquer envio.</span></li>'+
+      '<li><i class="b"></i><span><b>Você manda nos seus dados.</b> A LGPD (art. 18) garante acesso, correção e eliminação quando você quiser.</span></li>'+
+    '</ul>'+
+    '<div class="callout" style="margin-top:1.3rem">Em um produto real, esta tela também traria o nome da empresa responsável, o contato do encarregado de dados e os prazos de guarda.</div>'+
+    '<div class="mact"><button id="resetBtn" class="btn btn-ghost" type="button">'+ic('rotate-ccw')+'Apagar meus registros e voltar aos exemplos</button><button class="btn btn-primary" type="button" data-close>Entendi</button></div></div>');
+}
+function resetAll(){
+  records=seedRecords();saveRecords();
+  requests=[];saveRequests();
+  loadSelFromToday();renderCheckin();renderHistory();renderRequests();
+  $('insightCard').innerHTML=placeholderInsightHtml();refreshIcons();
+  closeModal();
+  toast('Registros apagados. Os dados de exemplo voltaram.');
+}
+
+/* ---------- modal & toast ---------- */
+var lastFocus=null;
+function openModal(html){
+  lastFocus=document.activeElement;
+  $('modalBody').innerHTML=html;
+  $('overlay').hidden=false;
+  document.documentElement.style.overflow='hidden';
+  refreshIcons();
+  $('modal').scrollTop=0;
+  setTimeout(function(){var c=$('modalClose');if(c)c.focus();},0);
+}
+function closeModal(){
+  if($('overlay').hidden)return;
+  $('overlay').hidden=true;
+  $('modalBody').innerHTML='';
+  document.documentElement.style.overflow='';
+  if(lastFocus&&lastFocus.focus){try{lastFocus.focus();}catch(e){}}
+}
+var toastTimer=0;
+function toast(msg,actLabel,actFn){
+  var t=$('toast');
+  t.innerHTML='<span>'+esc(msg)+'</span>'+(actLabel?'<button type="button" id="toastAct">'+esc(actLabel)+'</button>':'');
+  t.hidden=false;
+  if(actLabel){$('toastAct').onclick=function(){t.hidden=true;if(actFn)actFn();};}
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.hidden=true;},6500);
+}
+function goTo(id){
+  var el=$(id);if(!el)return;
+  try{el.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});}catch(e){el.scrollIntoView();}
+}
+
+/* ---------- global events ---------- */
+document.addEventListener('click',function(e){
+  var t=e.target;if(!t||!t.closest)return;
+  if(t.closest('#checkin')&&onCheckinClick(e))return;
+  var el;
+  if((el=t.closest('[data-close]'))){
+    var sc=el.getAttribute('data-scroll');closeModal();if(sc)setTimeout(function(){goTo(sc);},50);return;
+  }
+  if((el=t.closest('[data-scroll]'))){
+    e.preventDefault();
+    $('mnav').hidden=true;$('menuBtn').setAttribute('aria-expanded','false');
+    goTo(el.getAttribute('data-scroll'));return;
+  }
+  if(t.closest('#modalClose')){closeModal();return;}
+  if(t===$('overlay')){closeModal();return;}
+  if((el=t.closest('[data-guide]'))){guideModal(el.getAttribute('data-guide'));return;}
+  if((el=t.closest('[data-book]'))){bookingModal(el.getAttribute('data-book'));return;}
+  if(t.closest('#lgpdBtn')){lgpdModal();return;}
+  if(t.closest('#summaryBtn')){summaryModal();return;}
+  if(t.closest('#copyBtn')){copySummary();return;}
+  if(t.closest('#resetBtn')){resetAll();return;}
+  if(t.closest('#saveBtn')){saveToday();return;}
+  if(t.closest('#menuBtn')){var m=$('mnav');m.hidden=!m.hidden;$('menuBtn').setAttribute('aria-expanded',String(!m.hidden));return;}
+  if((el=t.closest('[data-cat]'))){
+    guideCat=el.getAttribute('data-cat');
+    var tabs=document.querySelectorAll('#guideTabs [data-cat]');
+    for(var i=0;i<tabs.length;i++)tabs[i].setAttribute('aria-selected',String(tabs[i]===el));
+    renderGuides();return;
+  }
+  if((el=t.closest('[data-period]'))&&t.closest('#bookForm')){
+    bk.period=el.getAttribute('data-period');
+    var ps=document.querySelectorAll('#bkPeriod [data-period]');
+    for(var j=0;j<ps.length;j++)ps[j].setAttribute('aria-pressed',String(ps[j]===el));
+    showErr('errPeriod','');return;
+  }
+  if((el=t.closest('[data-format]'))&&t.closest('#bookForm')&&!el.disabled){
+    bk.format=el.getAttribute('data-format');
+    var fs=document.querySelectorAll('#bkFormat [data-format]');
+    for(var k=0;k<fs.length;k++)fs[k].setAttribute('aria-pressed',String(fs[k]===el));
+    return;
+  }
+});
+document.addEventListener('submit',function(e){
+  if(e.target&&e.target.id==='bookForm'){e.preventDefault();submitBooking();}
+});
+document.addEventListener('keydown',function(e){
+  if($('overlay').hidden)return;
+  if(e.key==='Escape'){closeModal();return;}
+  if(e.key==='Tab'){
+    var f=$('modal').querySelectorAll('button:not([disabled]),input,textarea,a[href],[tabindex]:not([tabindex="-1"])');
+    if(!f.length)return;
+    var first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  }
+});
+window.addEventListener('resize',function(){
+  var w=Math.floor($('chartBox').clientWidth||0);
+  if(w&&Math.abs(w-lastChartW)>8){lastChartW=w;renderChart();}
+});
+
+/* ---------- orb (Canvas 2D, pseudo-3D mesh) ---------- */
+(function orb(){
+  var cv=$('orb'),wrap=$('orbWrap');
+  if(!cv||!cv.getContext)return;
+  var ctx=cv.getContext('2d');if(!ctx)return;
+  var N=34,M=54,V=(N+1)*M,F=3.4;
+  var dX=new Float32Array(V),dY=new Float32Array(V),dZ=new Float32Array(V);
+  var pX=new Float32Array(V),pY=new Float32Array(V),pZ=new Float32Array(V);
+  var nX=new Float32Array(V),nY=new Float32Array(V),nZ=new Float32Array(V);
+  var sX=new Float32Array(V),sY=new Float32Array(V),cr=new Float32Array(V);
+  var i,j,idx;
+  for(i=0;i<=N;i++){
+    var th=Math.PI*i/N,cy=Math.cos(th),sr=Math.sin(th);
+    for(j=0;j<M;j++){
+      var ph=2*Math.PI*j/M;idx=i*M+j;
+      dX[idx]=sr*Math.cos(ph);dY[idx]=cy;dZ[idx]=sr*Math.sin(ph);
+    }
+  }
+  var FC=N*M,fOrder=new Int32Array(FC),fDepth=new Float32Array(FC),fCol=new Array(FC);
+  var LX=-0.45,LY=-0.55,LZ=-0.7,ll=Math.sqrt(LX*LX+LY*LY+LZ*LZ);LX/=ll;LY/=ll;LZ/=ll;
+  var HX=LX,HY=LY,HZ=LZ-1,hl=Math.sqrt(HX*HX+HY*HY+HZ*HZ);HX/=hl;HY/=hl;HZ/=hl;
+  var PAL={
+    calm:[[20,52,43],[46,90,76],[150,205,186]],
+    heat:[[112,36,16],[200,90,50],[236,186,112]]
+  };
+  var GLOW={calm:[190,230,216],heat:[245,196,130]};
+  var PCOL={calm:[[46,90,76],[132,196,176]],heat:[[200,90,50],[212,163,89]]};
+  var W=300,H=300,dpr=1;
+  var T=0,yaw=0.6,pulseP=0,mix=0,tgt=0,kick=0;
+  var mxT=0,myT=0,mxs=0,mys=0,act=0,inside=false;
+  var NP=64,parts=[];
+  for(i=0;i<NP;i++){
+    parts.push({a:Math.random()*6.2832,r:1.28+Math.random()*0.5,tilt:(Math.random()-0.5)*1.6,sp:(0.12+Math.random()*0.32)*(Math.random()<0.5?-1:1),size:0.9+Math.random()*2.1,ph:Math.random()*6.2832,k:i%2});
+  }
+  var pp=parts.map(function(){return {x:0,y:0,z:0,s:0,a:0};});
+  function ease(m){return m*m*(3-2*m);}
+  function palCol(t,P,out){
+    var a,b,u;
+    if(t<0.5){a=P[0];b=P[1];u=t*2;}else{a=P[1];b=P[2];u=(t-0.5)*2;}
+    out[0]=a[0]+(b[0]-a[0])*u;out[1]=a[1]+(b[1]-a[1])*u;out[2]=a[2]+(b[2]-a[2])*u;
+  }
+  var c1=[0,0,0],c2=[0,0,0];
+
+  function resize(){
+    var r=wrap.getBoundingClientRect();
+    dpr=Math.min(2,window.devicePixelRatio||1);
+    W=Math.max(200,r.width);H=Math.max(200,r.height);
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function step(dt){
+    var k=1-Math.exp(-dt*2.2);
+    mix+=(tgt-mix)*k;
+    var sp=(rm?0.12:1)*(0.55+mix*1.05);
+    T+=dt*sp;
+    yaw+=dt*(rm?0.03:(0.16+mix*0.32));
+    pulseP+=dt*(rm?0:(0.8+mix*5.2));
+    var km=1-Math.exp(-dt*5);
+    mxs+=(mxT-mxs)*km;mys+=(myT-mys)*km;
+    act+=((inside?1:0)-act)*(1-Math.exp(-dt*4));
+    kick*=Math.exp(-dt*2.5);
+  }
+  function draw(){
+    var me=ease(mix);
+    ctx.clearRect(0,0,W,H);
+    var cx=W/2,cyy=H/2,R=Math.min(W,H)*0.27;
+    var gr=[0,1,2].map(function(q){return GLOW.calm[q]+(GLOW.heat[q]-GLOW.calm[q])*me;});
+    var pulse=0.5+0.5*Math.sin(pulseP);
+    /* glow */
+    var gA=0.26+me*0.14*pulse;
+    var g=ctx.createRadialGradient(cx,cyy,R*0.5,cx,cyy,R*2.1);
+    g.addColorStop(0,'rgba('+(gr[0]|0)+','+(gr[1]|0)+','+(gr[2]|0)+','+gA+')');
+    g.addColorStop(1,'rgba('+(gr[0]|0)+','+(gr[1]|0)+','+(gr[2]|0)+',0)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    /* ground shadow */
+    ctx.save();ctx.translate(cx,cyy+R*1.42);ctx.scale(1,0.16);
+    var sg=ctx.createRadialGradient(0,0,0,0,0,R*0.95);
+    sg.addColorStop(0,'rgba(31,41,51,0.20)');sg.addColorStop(1,'rgba(31,41,51,0)');
+    ctx.fillStyle=sg;ctx.beginPath();ctx.arc(0,0,R*0.95,0,6.2832);ctx.fill();ctx.restore();
+
+    /* rotation */
+    var ya=yaw+mxs*0.7,pa=0.26+mys*0.45+0.05*Math.sin(T*0.4);
+    var ca=Math.cos(ya),sa=Math.sin(ya),cb=Math.cos(pa),sb=Math.sin(pa);
+    var A=0.085+mix*0.06;
+    var sc=1+me*0.045*Math.sin(pulseP)+kick*0.07;
+    var mdx=mxs*0.9,mdy=mys*0.9,mdz=-0.8,ml=Math.sqrt(mdx*mdx+mdy*mdy+mdz*mdz);mdx/=ml;mdy/=ml;mdz/=ml;
+
+    /* particles: positions */
+    var q,p,pa2;
+    for(q=0;q<NP;q++){
+      p=parts[q];
+      var ang=p.a+T*p.sp;
+      var rr=p.r*(1+me*0.05*Math.sin(pulseP*1.3+p.ph));
+      var x=rr*Math.cos(ang),z0=rr*Math.sin(ang);
+      var y=z0*Math.sin(p.tilt)+0.14*Math.sin(T*0.8+p.ph);
+      var z=z0*Math.cos(p.tilt);
+      var y2=y*cb-z*sb,z2=y*sb+z*cb;
+      var s=F/(F+z2);
+      var o=pp[q];
+      o.x=cx+x*s*R;o.y=cyy+y2*s*R;o.z=z2;o.s=s;
+      var fl=me>0.5?(0.7+0.3*Math.sin(T*3+p.ph)):(0.75+0.25*Math.sin(T*0.9+p.ph));
+      o.a=Math.max(0.2,Math.min(0.95,0.62-z2*0.28))*fl;
+    }
+    function drawParts(back){
+      for(var q2=0;q2<NP;q2++){
+        var o2=pp[q2],pr=parts[q2];
+        if((o2.z>0)!==back)continue;
+        var ca1=PCOL.calm[pr.k],ca2=PCOL.heat[pr.k];
+        var rC=ca1[0]+(ca2[0]-ca1[0])*me,gC=ca1[1]+(ca2[1]-ca1[1])*me,bC=ca1[2]+(ca2[2]-ca1[2])*me;
+        var rad=pr.size*o2.s*(R/140)*(1+me*0.25);
+        ctx.fillStyle='rgba('+(rC|0)+','+(gC|0)+','+(bC|0)+','+o2.a.toFixed(3)+')';
+        ctx.beginPath();ctx.arc(o2.x,o2.y,Math.max(0.6,rad),0,6.2832);ctx.fill();
+      }
+    }
+    drawParts(true);
+
+    /* vertices */
+    for(idx=0;idx<V;idx++){
+      var x0=dX[idx],y0=dY[idx],z00=dZ[idx];
+      var w=(Math.sin(x0*2.6+y0*1.9+T)+0.8*Math.sin(y0*3.4-z00*2.2-T*1.3)+0.6*Math.sin(z00*4.1+x0*1.7+T*0.9))/2.4;
+      var d=1+A*w+mix*0.04*Math.sin(y0*8-pulseP*1.6)+kick*0.05*Math.sin(y0*10-T*10);
+      var x1=x0*ca+z00*sa,z1=-x0*sa+z00*ca;
+      var yy=y0*cb-z1*sb,zz=y0*sb+z1*cb;
+      var dm=x1*mdx+yy*mdy+zz*mdz;
+      if(dm>0){var d2=dm*dm;d+=0.2*act*d2*d2*dm;}
+      d*=sc;
+      pX[idx]=x1*d;pY[idx]=yy*d;pZ[idx]=zz*d;
+      cr[idx]=Math.max(0,Math.min(1,0.5+0.5*w));
+    }
+    /* normals */
+    for(i=0;i<=N;i++){
+      var iu=i<N?i+1:N,idn=i>0?i-1:0;
+      for(j=0;j<M;j++){
+        idx=i*M+j;
+        var ju=(j+1)%M,jd=(j+M-1)%M;
+        var a1=i*M+ju,a0=i*M+jd,b1=iu*M+j,b0=idn*M+j;
+        var tx=pX[a1]-pX[a0],ty=pY[a1]-pY[a0],tz=pZ[a1]-pZ[a0];
+        var lx=pX[b1]-pX[b0],ly=pY[b1]-pY[b0],lz=pZ[b1]-pZ[b0];
+        var nx=ty*lz-tz*ly,ny=tz*lx-tx*lz,nz=tx*ly-ty*lx;
+        if(nx*pX[idx]+ny*pY[idx]+nz*pZ[idx]<0){nx=-nx;ny=-ny;nz=-nz;}
+        var nl=Math.sqrt(nx*nx+ny*ny+nz*nz);
+        if(nl<1e-6){nx=pX[idx];ny=pY[idx];nz=pZ[idx];nl=Math.sqrt(nx*nx+ny*ny+nz*nz)||1;}
+        nX[idx]=nx/nl;nY[idx]=ny/nl;nZ[idx]=nz/nl;
+        var s2=F/(F+pZ[idx]);
+        sX[idx]=cx+pX[idx]*s2*R;sY[idx]=cyy+pY[idx]*s2*R;
+      }
+    }
+    /* faces */
+    var cnt=0;
+    for(i=0;i<N;i++){
+      for(j=0;j<M;j++){
+        var v0=i*M+j,v1=i*M+(j+1)%M,v2=(i+1)*M+(j+1)%M,v3=(i+1)*M+j;
+        var fnx=nX[v0]+nX[v1]+nX[v2]+nX[v3],fny=nY[v0]+nY[v1]+nY[v2]+nY[v3],fnz=nZ[v0]+nZ[v1]+nZ[v2]+nZ[v3];
+        var fcx=(pX[v0]+pX[v1]+pX[v2]+pX[v3])*0.25,fcy=(pY[v0]+pY[v1]+pY[v2]+pY[v3])*0.25,fcz=(pZ[v0]+pZ[v1]+pZ[v2]+pZ[v3])*0.25;
+        var vx=-fcx,vy=-fcy,vz=-F-fcz;
+        var vl=Math.sqrt(vx*vx+vy*vy+vz*vz);
+        var fl2=Math.sqrt(fnx*fnx+fny*fny+fnz*fnz)||1;
+        fnx/=fl2;fny/=fl2;fnz/=fl2;
+        var facing=(fnx*vx+fny*vy+fnz*vz)/vl;
+        if(facing<=0)continue;
+        var diff=fnx*LX+fny*LY+fnz*LZ;if(diff<0)diff=0;
+        var sd=fnx*HX+fny*HY+fnz*HZ;var spec=sd>0?Math.pow(sd,22):0;
+        var rim=Math.pow(1-Math.min(1,facing),2.2);
+        var crest=(cr[v0]+cr[v1]+cr[v2]+cr[v3])*0.25;
+        var tt=0.10+0.80*diff+0.22*(crest-0.5);
+        if(tt<0)tt=0;else if(tt>1)tt=1;
+        palCol(tt,PAL.calm,c1);palCol(tt,PAL.heat,c2);
+        var r=c1[0]+(c2[0]-c1[0])*me,gg=c1[1]+(c2[1]-c1[1])*me,b=c1[2]+(c2[2]-c1[2])*me;
+        r+=spec*0.55*(255-r);gg+=spec*0.55*(255-gg);b+=spec*0.55*(255-b);
+        r+=rim*0.22*(gr[0]-r);gg+=rim*0.22*(gr[1]-gg);b+=rim*0.22*(gr[2]-b);
+        fCol[cnt]='rgb('+(r|0)+','+(gg|0)+','+(b|0)+')';
+        fOrder[cnt]=i*M+j;
+        fDepth[i*M+j]=fcz;
+        cnt++;
+      }
+    }
+    /* painter's algorithm: need colour keyed by face id */
+    var ord=Array.prototype.slice.call(fOrder.subarray(0,cnt)),colByFace={};
+    for(q=0;q<cnt;q++)colByFace[fOrder[q]]=fCol[q];
+    ord.sort(function(a,b){return fDepth[b]-fDepth[a];});
+    ctx.lineJoin='round';ctx.lineWidth=0.8;
+    for(q=0;q<ord.length;q++){
+      var f=ord[q],fi=(f/M)|0,fj=f%M;
+      var a0=fi*M+fj,a1=fi*M+(fj+1)%M,a2=(fi+1)*M+(fj+1)%M,a3=(fi+1)*M+fj;
+      var col=colByFace[f];
+      ctx.fillStyle=col;ctx.strokeStyle=col;
+      ctx.beginPath();
+      ctx.moveTo(sX[a0],sY[a0]);ctx.lineTo(sX[a1],sY[a1]);ctx.lineTo(sX[a2],sY[a2]);ctx.lineTo(sX[a3],sY[a3]);
+      ctx.closePath();ctx.fill();ctx.stroke();
+    }
+    drawParts(false);
+  }
+
+  var raf=0,last=0,visible=true;
+  function frame(now){
+    raf=0;
+    if(!visible||document.hidden)return;
+    var dt=Math.min(0.05,Math.max(0.001,(now-last)/1000));last=now;
+    step(dt);draw();
+    raf=requestAnimationFrame(frame);
+  }
+  function start(){if(!raf&&visible&&!document.hidden){last=performance.now();raf=requestAnimationFrame(frame);}}
+
+  /* mode buttons */
+  var CAP={
+    calm:'Frescor e equilíbrio: ritmo lento e calmo. Passe o mouse sobre a esfera e sinta ela responder.',
+    heat:'Calor intenso: a esfera pulsa mais rápido. Respire fundo e volte ao Frescor quando quiser.'
+  };
+  function setMode(m){
+    tgt=m==='heat'?1:0;kick=0.8;
+    var bs=document.querySelectorAll('[data-mode]');
+    for(var b=0;b<bs.length;b++)bs[b].setAttribute('aria-pressed',String(bs[b].getAttribute('data-mode')===m));
+    $('orbCaption').textContent=CAP[m];
+    if(!raf)start();
+  }
+  var mbs=document.querySelectorAll('[data-mode]');
+  for(var mb=0;mb<mbs.length;mb++){(function(btn){btn.addEventListener('click',function(){setMode(btn.getAttribute('data-mode'));});})(mbs[mb]);}
+
+  /* pointer */
+  window.addEventListener('pointermove',function(e){
+    var r=wrap.getBoundingClientRect();
+    var dx=(e.clientX-(r.left+r.width/2))/(r.width/2),dy=(e.clientY-(r.top+r.height/2))/(r.height/2);
+    inside=Math.abs(dx)<2.2&&Math.abs(dy)<2.2;
+    mxT=Math.max(-1.2,Math.min(1.2,dx));myT=Math.max(-1.2,Math.min(1.2,dy));
+  },{passive:true});
+  document.addEventListener('pointerleave',function(){inside=false;mxT=0;myT=0;});
+  wrap.addEventListener('pointerdown',function(){kick=1;});
+
+  /* lifecycle */
+  resize();
+  $('orbCaption').textContent=CAP.calm;
+  step(0.016);draw();
+  if(window.ResizeObserver){new ResizeObserver(function(){resize();if(!raf)draw();}).observe(wrap);}
+  else window.addEventListener('resize',function(){resize();});
+  if(window.IntersectionObserver){
+    new IntersectionObserver(function(en){visible=en[0].isIntersecting;if(visible)start();},{threshold:0}).observe(wrap);
+  }
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)start();});
+  start();
+})();
+
+/* ---------- boot ---------- */
+(function boot(){
+  loadRecords();loadRequests();loadSelFromToday();
+  $('todayLabel').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+  renderCheckin();
+  renderSpecs();renderGuides();renderRequests();
+  var tr=recFor(todayStr());
+  $('insightCard').innerHTML=tr?insightHtml(tr):placeholderInsightHtml();
+  lastChartW=Math.floor($('chartBox').clientWidth||0);
+  renderHistory();
+  refreshIcons();
+  if(window.ResizeObserver){new ResizeObserver(function(){var w=Math.floor($('chartBox').clientWidth||0);if(w&&Math.abs(w-lastChartW)>8){lastChartW=w;renderChart();}}).observe($('chartBox'));}
+})();
+
+})();
+</script>
+
+</body></html>
